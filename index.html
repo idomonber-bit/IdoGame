@@ -1,78 +1,25 @@
 <!doctype html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#070b1b">
-<title>IDO — Space Invaders</title>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07132f"><title>IDO GAME — עולם המשחקים</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="logo.svg">
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070b1b;color:#f4f7ff;font-family:system-ui,Arial,sans-serif}
-body{display:flex;justify-content:center;padding:18px 12px 28px}
-main{width:min(100%,680px);text-align:center}
-h1{font-size:clamp(2.5rem,10vw,4.5rem);letter-spacing:.16em;margin:8px 0 0;color:#75eaff;text-shadow:0 0 24px #18bce8}
-.sub{color:#aab8d8;letter-spacing:.12em;font-size:.85rem;margin:0 0 14px}
-.stats{display:flex;justify-content:center;gap:clamp(12px,5vw,34px);flex-wrap:wrap;margin:10px auto 12px;font-weight:700}
-.stat{background:#111a35;border:1px solid #263b69;border-radius:12px;padding:8px 14px}
-canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;background:radial-gradient(ellipse at 50% 80%,#14264d,#070b1b 70%);border:1px solid #294477;border-radius:16px;touch-action:none;box-shadow:0 12px 40px #0008}
-#message{min-height:30px;color:#d6e6ff;margin:12px 0 8px}
-button{border:1px solid #42649c;background:#18284d;color:white;border-radius:13px;padding:13px 18px;font-size:1rem;font-weight:700;touch-action:manipulation}
-button:active{transform:scale(.97);background:#274477}
-#start{background:#087eaa;border-color:#39d8ff;min-width:170px}
-.controls{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;margin:10px 0}
-.controls button{font-size:1.15rem;min-height:58px}
-.hint{font-size:.82rem;color:#9eaccb;line-height:1.5;margin-top:10px}
-</style>
-</head>
-<body>
-<main>
-<h1>IDO</h1><p class="sub">SPACE INVADERS · גרסת בטא</p>
-<div class="stats"><div class="stat">ניקוד: <span id="score">0</span></div><div class="stat">חיים: <span id="lives">3</span></div><div class="stat">שיא: <span id="best">0</span></div></div>
-<canvas id="game" width="480" height="600" aria-label="משחק חללית נגד פולשים"></canvas>
-<div id="message">מוכנים? הזיזו את החללית והגנו על כדור הארץ.</div>
-<button id="start">התחלת משחק</button>
-<div class="controls"><button id="left" aria-label="שמאלה">◀</button><button id="fire">ירי ✦</button><button id="right" aria-label="ימינה">▶</button></div>
-<p class="hint">במחשב: חצים או A ו־D לתנועה, רווח לירי. בטלפון: לחיצה על הכפתורים או גרירת החללית.</p>
-</main>
-<script>
-(()=>{
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const scoreEl=document.getElementById('score'),livesEl=document.getElementById('lives'),bestEl=document.getElementById('best'),message=document.getElementById('message'),startBtn=document.getElementById('start');
-let score=0,lives=3,best=0,playing=false,over=false,last=0,spawn=0,keys={},shots=[],enemies=[],stars=[];
-try{best=Number(localStorage.getItem('ido-best')||0)}catch{} bestEl.textContent=best;
-const player={x:240,y:540,w:42,h:30,speed:330,cool:0};
-for(let i=0;i<75;i++)stars.push({x:Math.random()*480,y:Math.random()*600,r:Math.random()*1.5+.3,s:15+Math.random()*30});
-function updateHud(){scoreEl.textContent=score;livesEl.textContent=lives;bestEl.textContent=best}
-function reset(){score=0;lives=3;shots=[];enemies=[];spawn=0;player.x=240;player.cool=0;playing=true;over=false;message.textContent='הגנו על כדור הארץ!';startBtn.textContent='התחלה מחדש';updateHud()}
-function shoot(){if(playing&&player.cool<=0){shots.push({x:player.x,y:player.y-18,vy:-470});player.cool=.25}}
-function addEnemy(){const size=26+Math.random()*8;enemies.push({x:25+Math.random()*430,y:-30,w:size,h:size,v:48+Math.random()*28+(score/20),phase:Math.random()*6})}
-function hit(a,b){return Math.abs(a.x-b.x)<(a.w+b.w)/2&&Math.abs(a.y-b.y)<(a.h+b.h)/2}
-function end(){playing=false;over=true;message.textContent='המשחק הסתיים! הניקוד שלך: '+score;startBtn.textContent='לשחק שוב'}
-function update(dt){if(!playing)return;
-let dir=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);player.x=Math.max(24,Math.min(456,player.x+dir*player.speed*dt));if(keys[' '])shoot();player.cool-=dt;
-spawn-=dt;if(spawn<=0){addEnemy();spawn=Math.max(.32,1.05-score/500)}
-for(const s of stars){s.y+=s.s*dt;if(s.y>600){s.y=0;s.x=Math.random()*480}}
-for(const b of shots)b.y+=b.vy*dt;shots=shots.filter(b=>b.y>-10);
-for(const e of enemies){e.y+=e.v*dt;e.x+=Math.sin(e.y/42+e.phase)*24*dt}
-for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];let destroyed=false;
-for(let j=shots.length-1;j>=0;j--){if(hit(e,{x:shots[j].x,y:shots[j].y,w:7,h:16})){shots.splice(j,1);enemies.splice(i,1);score+=10;destroyed=true;if(score>best){best=score;try{localStorage.setItem('ido-best',best)}catch{}}updateHud();break}}
-if(!destroyed&&(e.y>570||hit(e,{x:player.x,y:player.y,w:player.w,h:player.h}))){enemies.splice(i,1);lives--;updateHud();if(lives<=0)end()}
-}}
-function draw(){ctx.clearRect(0,0,480,600);
-for(const s of stars){ctx.globalAlpha=.35+s.r/3;ctx.fillStyle='#b8dfff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
-for(const b of shots){ctx.fillStyle='#7af5ff';ctx.shadowColor='#43eaff';ctx.shadowBlur=12;ctx.fillRect(b.x-2,b.y-10,4,18)}ctx.shadowBlur=0;
-for(const e of enemies){ctx.fillStyle='#ff648d';ctx.shadowColor='#ff376f';ctx.shadowBlur=10;ctx.fillRect(e.x-e.w/2,e.y-e.h/2,e.w,e.h);ctx.fillStyle='#10152b';ctx.fillRect(e.x-8,e.y-4,5,5);ctx.fillRect(e.x+4,e.y-4,5,5);ctx.shadowBlur=0}
-ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle='#69eaff';ctx.shadowColor='#32dfff';ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(0,-20);ctx.lineTo(21,13);ctx.lineTo(7,9);ctx.lineTo(0,16);ctx.lineTo(-7,9);ctx.lineTo(-21,13);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.fillRect(-3,-3,6,9);ctx.restore();
-if(!playing&&!over){ctx.fillStyle='#d6e6ff';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.fillText('IDO SPACE DEFENDER',240,285)}
-}
-function loop(t){const dt=Math.min(.035,(t-last)/1000||0);last=t;update(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
-startBtn.addEventListener('click',reset);
-window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp','ArrowDown'].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key==='Enter'&&!playing)reset()});
-window.addEventListener('keyup',e=>keys[e.key]=false);
-function hold(id,key){const el=document.getElementById(id);const on=e=>{e.preventDefault();keys[key]=true};const off=e=>{e.preventDefault();keys[key]=false};el.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,off))}
-hold('left','ArrowLeft');hold('right','ArrowRight');hold('fire',' ');
-canvas.addEventListener('pointerdown',e=>{if(!playing)return;canvas.setPointerCapture(e.pointerId);move(e)});
-canvas.addEventListener('pointermove',e=>{if(playing&&(e.buttons||e.pressure))move(e)});
-function move(e){const r=canvas.getBoundingClientRect();player.x=Math.max(24,Math.min(456,(e.clientX-r.left)*480/r.width))}
-})();
-</script>
-</body></html>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#183b83 0,#09152f 48%,#050914 100%);color:#f5f8ff;font-family:system-ui,Arial,sans-serif}
+main{width:min(100% - 28px,980px);margin:auto;padding:30px 0 60px;text-align:center}
+.logo{display:block;width:min(78vw,430px);height:auto;margin:0 auto 8px;filter:drop-shadow(0 12px 35px #00aaff55)}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:8px 0;color:#fff;text-shadow:0 0 20px #1bbfff}
+.tag{color:#b9c9ec;margin:0 0 30px;font-size:1.05rem}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;text-align:right}
+.card{display:block;text-decoration:none;color:inherit;background:linear-gradient(145deg,#142958,#0c1734);border:1px solid #2e5a9a;border-radius:22px;padding:20px;box-shadow:0 12px 35px #0005;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:#65e7ff}
+.art{height:125px;border-radius:15px;background:radial-gradient(circle at 50% 40%,#215aa4,#07132e 72%);display:grid;place-items:center;font-size:4.5rem;margin-bottom:15px}
+.card h2{margin:0 0 6px;font-size:1.45rem;color:#7beaff}.card p{margin:0;color:#bdc9e1}
+footer{margin-top:34px;color:#7f91b8;font-size:.85rem}
+</style></head><body><main>
+<img class="logo" src="logo.svg" alt="IDO GAME">
+<h1>ברוכים הבאים ל־IDO GAME</h1><p class="tag">כל המשחקים שלי — במקום אחד 🚀</p>
+<section class="games" aria-label="משחקים">
+<a class="card" href="invaders.html"><div class="art">👾</div><h2>IDO INVADERS</h2><p>הגן על כדור הארץ מפני הפולשים!</p></a>
+</section><footer>עוד משחקים חדשים בדרך...</footer>
+</main></body></html>
