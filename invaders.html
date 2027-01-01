@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#070b1b"><title>IDO INVADERS</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b1b;color:#f4f7ff;font-family:system-ui,Arial,sans-serif}
-body{min-height:0}main{height:100dvh;min-height:0;width:100%;padding:8px 16px;display:grid!important;grid-template-columns:minmax(190px,1fr) minmax(360px,480px) minmax(190px,1fr);grid-template-rows:58px minmax(0,1fr);grid-template-areas:"brand brand brand" "instructions game controls";gap:12px;align-items:center}
+body{min-height:0}main{height:100dvh;min-height:0;width:100%;padding:8px 16px;display:grid!important;grid-template-columns:minmax(180px,1fr) minmax(420px,min(58vw,620px)) minmax(180px,1fr);grid-template-rows:58px minmax(0,1fr);grid-template-areas:"brand brand brand" "instructions game controls";gap:12px;align-items:center}
 .brand{grid-area:brand;grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;height:58px}
 .brand img{height:52px;width:auto;max-width:180px;object-fit:contain}
 .brand h1{font-size:clamp(1.5rem,3vw,2.5rem);letter-spacing:.1em;margin:0;color:#75eaff;text-shadow:0 0 20px #18bce8}
@@ -13,7 +13,7 @@ body{min-height:0}main{height:100dvh;min-height:0;width:100%;padding:8px 16px;di
 .side.left{grid-area:instructions;grid-column:1;grid-row:2}.center{grid-area:game;grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:0}.side.right{grid-area:controls;grid-column:3;grid-row:2}
 .sub{color:#aab8d8;margin:0;font-size:.9rem}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;margin:0}
 .stat{background:#111a35;border:1px solid #263b69;border-radius:12px;padding:8px 7px;font-weight:700;font-size:.9rem}
-canvas{display:block;width:auto;height:min(68dvh,calc(100dvh - 135px));max-width:100%;aspect-ratio:4/5;background:#080f25;border:1px solid #294477;border-radius:16px;touch-action:none;box-shadow:0 12px 40px #0008}
+canvas{display:block;width:auto;height:min(76dvh,calc(100dvh - 145px));max-width:100%;aspect-ratio:4/5;background:#080f25;border:1px solid #294477;border-radius:16px;touch-action:none;box-shadow:0 12px 40px #0008}
 #message{min-height:24px;color:#d6e6ff;margin:0;font-size:.9rem}
 button{border:1px solid #42649c;background:#18284d;color:white;border-radius:13px;padding:12px 10px;font-size:1rem;font-weight:700;touch-action:manipulation;cursor:pointer}
 button:active{transform:scale(.97);background:#274477}
