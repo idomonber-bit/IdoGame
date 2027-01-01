@@ -6,34 +6,33 @@
 <meta name="theme-color" content="#070b1b">
 <title>IDO — Space Invaders</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070b1b;color:#f4f7ff;font-family:system-ui,Arial,sans-serif}
-body{display:flex;justify-content:center;padding:18px 12px 28px}
-main{width:min(100%,680px);text-align:center}
-h1{font-size:clamp(2.5rem,10vw,4.5rem);letter-spacing:.16em;margin:8px 0 0;color:#75eaff;text-shadow:0 0 24px #18bce8}
-.sub{color:#aab8d8;letter-spacing:.12em;font-size:.85rem;margin:0 0 14px}
-.stats{display:flex;justify-content:center;gap:clamp(12px,5vw,34px);flex-wrap:wrap;margin:10px auto 12px;font-weight:700}
-.stat{background:#111a35;border:1px solid #263b69;border-radius:12px;padding:8px 14px}
-canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;background:radial-gradient(ellipse at 50% 80%,#14264d,#070b1b 70%);border:1px solid #294477;border-radius:16px;touch-action:none;box-shadow:0 12px 40px #0008}
-#message{min-height:30px;color:#d6e6ff;margin:12px 0 8px}
-button{border:1px solid #42649c;background:#18284d;color:white;border-radius:13px;padding:13px 18px;font-size:1rem;font-weight:700;touch-action:manipulation}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b1b;color:#f4f7ff;font-family:system-ui,Arial,sans-serif}
+body{min-height:0}main{height:100dvh;width:100%;padding:8px 16px;display:grid;grid-template-columns:minmax(155px,1fr) minmax(300px,min(48vw,520px)) minmax(155px,1fr);grid-template-rows:58px 1fr;gap:12px;align-items:center}
+.brand{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;height:58px}
+.brand img{height:52px;width:auto;max-width:180px;object-fit:contain}
+.brand h1{font-size:clamp(1.5rem,3vw,2.5rem);letter-spacing:.1em;margin:0;color:#75eaff;text-shadow:0 0 20px #18bce8}
+.side{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:11px;min-width:0}
+.side.left{grid-column:1;grid-row:2}.center{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:0}.side.right{grid-column:3;grid-row:2}
+.sub{color:#aab8d8;margin:0;font-size:.9rem}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;margin:0}
+.stat{background:#111a35;border:1px solid #263b69;border-radius:12px;padding:8px 7px;font-weight:700;font-size:.9rem}
+canvas{display:block;width:auto;height:min(68dvh,calc(100dvh - 135px));max-width:100%;aspect-ratio:4/5;background:#080f25;border:1px solid #294477;border-radius:16px;touch-action:none;box-shadow:0 12px 40px #0008}
+#message{min-height:24px;color:#d6e6ff;margin:0;font-size:.9rem}
+button{border:1px solid #42649c;background:#18284d;color:white;border-radius:13px;padding:12px 10px;font-size:1rem;font-weight:700;touch-action:manipulation;cursor:pointer}
 button:active{transform:scale(.97);background:#274477}
-#start{background:#087eaa;border-color:#39d8ff;min-width:170px}
-.controls{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;margin:10px 0}
-.controls button{font-size:1.15rem;min-height:58px}
-.hint{font-size:.82rem;color:#9eaccb;line-height:1.5;margin-top:10px}
+#start{background:#087eaa;border-color:#39d8ff;width:100%;font-size:1.05rem}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%}.controls button{min-height:54px;font-size:1rem}
+.hint{font-size:.9rem;color:#b9c8e5;line-height:1.65;margin:0;text-align:center}.sideTitle{font-weight:800;color:#75eaff;font-size:1.1rem;margin:0}
+#powerBanner{display:none;position:fixed;z-index:5;left:50%;top:35%;transform:translate(-50%,-50%);width:min(90vw,460px);padding:24px 16px;border:3px solid #ffe66d;border-radius:22px;background:linear-gradient(145deg,#172b58,#07132d);box-shadow:0 0 50px #ffe66d88;text-align:center;font-size:clamp(1.5rem,6vw,2.5rem);font-weight:900;color:#fff;text-shadow:0 0 16px #ffe66d;pointer-events:none}
+@media(max-width:760px){html,body{height:auto;min-height:100%;overflow:auto}main{height:auto;min-height:100dvh;padding:8px;display:flex;flex-direction:column;gap:8px}.brand{height:50px}.brand img{height:44px}.brand h1{font-size:1.45rem}.center{width:100%;order:1}.side.left{order:2}.side.right{order:3}.side{width:min(100%,480px)}canvas{height:min(55dvh,480px);width:auto;max-width:92vw}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{font-size:.72rem;padding:6px 2px}.controls{grid-template-columns:repeat(3,minmax(0,1fr))}.controls button{min-height:46px;font-size:.86rem}.hint{font-size:.78rem}}
+@media(max-height:650px) and (min-width:761px){main{padding:4px 10px;gap:8px;grid-template-rows:44px 1fr}.brand{height:44px}.brand img{height:40px}canvas{height:calc(100dvh - 105px)}.side{gap:7px}.controls button{min-height:43px;padding:7px 5px}.hint{font-size:.78rem}}
 </style>
 </head>
-<body>
-<main>
-<h1>IDO</h1><p class="sub">SPACE INVADERS · גרסת בטא</p>
-<div class="stats"><div class="stat">ניקוד: <span id="score">0</span></div><div class="stat">חיים: <span id="lives">3</span></div><div class="stat">שיא: <span id="best">0</span></div></div>
-<canvas id="game" width="480" height="600" aria-label="משחק חללית נגד פולשים"></canvas>
-<div id="message">מוכנים? הזיזו את החללית והגנו על כדור הארץ.</div>
-<button id="start">התחלת משחק</button>
-<div class="controls"><button id="left" aria-label="שמאלה">◀</button><button id="fire">ירי ✦</button><button id="right" aria-label="ימינה">▶</button></div>
-<p class="hint">במחשב: חצים או A ו־D לתנועה, רווח לירי. בטלפון: לחיצה על הכפתורים או גרירת החללית.</p>
-</main>
-<script>
+<body><main>
+<header class="brand"><img src="logo.webp" alt="IDO GAME"><h1>IDO SPACE INVADERS</h1></header>
+<aside class="side left"><p class="sideTitle">הוראות משחק</p><p class="hint">הזיזו את החללית, התחמקו מהפולשים וירו בהם כדי לצבור ניקוד.</p><p class="hint">שמרו על שלושת החיים שלכם והגיעו לשיא חדש.</p></aside>
+<section class="center"><p class="sub">גרסת בטא · הגנו על כדור הארץ</p><div class="stats"><div class="stat">ניקוד: <span id="score">0</span></div><div class="stat">חיים: <span id="lives">3</span></div><div class="stat">שיא: <span id="best">0</span></div></div><canvas id="game" width="480" height="600" aria-label="משחק חללית נגד פולשים"></canvas><div id="message">מוכנים? הזיזו את החללית והגנו על כדור הארץ.</div></section>
+<aside class="side right"><p class="sideTitle">שליטה במשחק</p><button id="start">התחלת משחק</button><div class="controls"><button id="left">◀ שמאלה</button><button id="fire">ירי ✦</button><button id="right">ימינה ▶</button></div><p class="hint">במחשב: חצים או A ו־D לתנועה, רווח לירי.<br>בטלפון: כפתורים או גרירת החללית.</p></aside>
+</main><script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const scoreEl=document.getElementById('score'),livesEl=document.getElementById('lives'),bestEl=document.getElementById('best'),message=document.getElementById('message'),startBtn=document.getElementById('start');
