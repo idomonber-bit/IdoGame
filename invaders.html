@@ -18,6 +18,7 @@ body{min-height:0}main{direction:ltr;height:100dvh;min-height:0;width:100vw;over
 #message{min-height:24px;color:#d6e6ff;margin:0;font-size:.9rem}
 button{border:1px solid #42649c;background:#18284d;color:white;border-radius:13px;padding:12px 10px;font-size:1rem;font-weight:700;touch-action:manipulation;cursor:pointer}
 button:active{transform:scale(.97);background:#274477}
+.fireButton{position:absolute;z-index:4;right:16px;bottom:16px;min-width:104px;min-height:64px;border:2px solid #8af4ff;border-radius:18px;background:linear-gradient(145deg,#087eaa,#123a70);box-shadow:0 0 22px #18cfff99;color:#fff;font-size:1.15rem;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none}.fireButton:active{background:#0aa5d2;box-shadow:0 0 30px #18cfff}
 #start{background:#087eaa;border-color:#39d8ff;width:min(88%,360px);max-width:calc(100% - 24px);font-size:1.05rem}
 .desktopKey{display:inline} .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%}.controls button{min-height:54px;font-size:1rem}
 .hint{font-size:.9rem;color:#b9c8e5;line-height:1.65;margin:0;text-align:center}.sideTitle{font-weight:800;color:#75eaff;font-size:1.1rem;margin:0}
@@ -26,7 +27,7 @@ button:active{transform:scale(.97);background:#274477}
 @media(max-height:650px) and (min-width:761px){main{padding:4px 10px;gap:8px;grid-template-rows:44px 1fr}.brand{height:44px}.brand img{height:40px}canvas{height:calc(100dvh - 105px)}.side{gap:7px}.controls button{min-height:43px;padding:7px 5px}.hint{font-size:.78rem}}
 </style></head><body><main><aside class="side left"><p class="sideTitle">עשרת השיאים</p><div id="leaderboard" class="leaderboard"></div></aside>
 
-<section class="center"><div class="gameWrap"><canvas id="game" width="480" height="600" aria-label="משחק דרקונים רובוטים וחיידקים"></canvas><div class="gameHud"><div class="hudLives" id="hudLives"></div><div class="hudTime" id="hudTime">0:00</div><div class="hudLevel" id="hudLevel">קושי 1</div></div><button id="start" class="startOverlay">התחלת משחק</button></div></section>
+<section class="center"><div class="gameWrap"><canvas id="game" width="480" height="600" aria-label="משחק דרקונים רובוטים וחיידקים"></canvas><button id="fireButton" class="fireButton" type="button" aria-label="ירי">🚀 ירי</button><div class="gameHud"><div class="hudLives" id="hudLives"></div><div class="hudTime" id="hudTime">0:00</div><div class="hudLevel" id="hudLevel">קושי 1</div></div><button id="start" class="startOverlay">התחלת משחק</button></div></section>
 <aside class="side right"><header class="brand"><img src="logo.webp" alt="IDO GAME"><h1>IDO INVADERS</h1></header><p class="sub">דרקונים · רובוטים · חיידקים</p><div class="stats"><div class="stat">ניקוד: <span id="score">0</span></div><div class="stat">בוסטר: <span id="power">רגיל</span></div><div class="stat">שיא: <span id="best">0</span></div></div><div id="message">התחילו משחק והתחמקו מהאויבים!</div></aside>
 </main><div id="powerBanner"></div><script>
 (()=>{const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
@@ -68,5 +69,6 @@ function loop(t){const dt=Math.min(.035,(t-last)/1000||0);last=t;update(dt);draw
 $('start').addEventListener('click',reset);window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key==='Enter'&&!playing)reset()});window.addEventListener('keyup',e=>keys[e.key]=false);
 canvas.addEventListener('pointerdown',e=>{if(!playing)return;canvas.setPointerCapture(e.pointerId);move(e)});canvas.addEventListener('pointermove',e=>{if(playing&&(e.buttons||e.pressure))move(e)});function move(e){const r=canvas.getBoundingClientRect();player.x=Math.max(20,Math.min(460,(e.clientX-r.left)*480/r.width));player.y=Math.max(45,Math.min(575,(e.clientY-r.top)*600/r.height))}
 hud();
+const fireButton=$('fireButton');let firePointer=null;fireButton.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!playing)return;firePointer=e.pointerId;fireButton.setPointerCapture(e.pointerId);keys[' ']=true;shoot()});function stopFire(e){if(firePointer===null||e.pointerId!==firePointer)return;keys[' ']=false;firePointer=null}fireButton.addEventListener('pointerup',stopFire);fireButton.addEventListener('pointercancel',stopFire);fireButton.addEventListener('lostpointercapture',()=>{keys[' ']=false;firePointer=null});
 })();
 </script></body></html>
